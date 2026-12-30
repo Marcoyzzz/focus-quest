@@ -1,0 +1,5 @@
+export type Quest = { id:string; title:string; detail:string; reward:number; done:boolean };
+export type Save = { xp:number; level:number; sessions:number; minutes:number; gems:number; quests:Quest[]; collected:string[] };
+export const initialSave:Save={xp:0,level:1,sessions:0,minutes:0,gems:0,quests:[{id:"read",title:"Read a little",detail:"Spend a few minutes with a book.",reward:20,done:false},{id:"study",title:"Study quest",detail:"Make progress on something you are learning.",reward:25,done:false},{id:"move",title:"Gentle movement",detail:"Stretch or take a relaxed walk.",reward:15,done:false}]};
+export function awardFocus(s:Save,minutes:number):Save {const xp=s.xp+Math.max(10,minutes);return {...s,xp,level:Math.floor(xp/100)+1,sessions:s.sessions+1,minutes:s.minutes+minutes,gems:s.gems+1,collected:[...s.collected,"Moonstone"]};}
+export function completeQuest(s:Save,id:string):Save {const q=s.quests.find(x=>x.id===id);if(!q||q.done)return s;const xp=s.xp+q.reward;return {...s,xp,level:Math.floor(xp/100)+1,quests:s.quests.map(x=>x.id===id?{...x,done:true}:x)};}
